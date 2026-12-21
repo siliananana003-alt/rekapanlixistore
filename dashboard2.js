@@ -79,7 +79,7 @@
       if (goal) sec.insertBefore(goal, box.nextSibling);
       sec.insertBefore(host, (goal || box).nextSibling);
     }
-    box.innerHTML = '<div class="dx-datehead"><span aria-hidden="true">🎀</span>' + esc(dateTxt) + '<span aria-hidden="true">🎀</span></div>' + weekStrip(list);
+    box.innerHTML = '<div class="dx-datehead">' + ic('i-bow', 'dx-bow') + esc(dateTxt) + '</div>' + weekStrip(list);
 
     host.innerHTML =
       '<div class="dx-cards">' +

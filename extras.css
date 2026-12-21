@@ -1124,3 +1124,27 @@
   -webkit-mask: none; mask: none;
 }
 #txForm .error { color: color-mix(in srgb, var(--red) 72%, var(--ink)); }
+
+/* ===== Perbaikan: kartu Dashboard di HP & tabel di laptop ===== */
+.dx-soon { grid-template-columns: minmax(0, 1fr); }
+.dx-soon button { min-width: 0; width: 100%; gap: 6px; }
+.dx-soon button b { flex: 1 1 0; min-width: 0; text-align: left; }
+@media (max-width: 440px) {
+  .dx-big.dx-money { font-size: clamp(17px, 5.2vw, 22px); white-space: nowrap; }
+}
+@media (min-width: 900px) {
+  .page .tablewrap table:is(.lx-tx-table, .customer-table) tbody td:not([colspan]) { padding-right: 6px; white-space: normal; font-size: 12.5px; }
+  .page .tablewrap table:is(.lx-tx-table, .customer-table) tbody td:not([colspan]):not(.lx-has-av) { padding-left: 6px; }
+  .page .tablewrap table:is(.lx-tx-table, .customer-table) thead th { padding-left: 6px; padding-right: 6px; white-space: normal; }
+  .page .tablewrap table.lx-tx-table tbody td:last-child { min-width: 118px; }
+  .page .tablewrap .lx-profit { padding: 3px 7px; white-space: nowrap; }
+}
+/* laptop kecil: kolom Aksi menempel di kanan supaya tombolnya selalu terlihat */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .page .tablewrap table.lx-tx-table tbody td:last-child { position: sticky; right: 0; z-index: 2; background: var(--panel); }
+}
+/* tombol aksi transaksi tetap satu baris supaya baris tabel tidak tinggi */
+@media (min-width: 900px) {
+  .page .tablewrap table.lx-tx-table tbody td:last-child { white-space: nowrap; }
+  .page .tablewrap table.lx-tx-table .btn.light.lx-ibtn { width: 30px; height: 30px; margin: 0 3px 0 0 !important; }
+}

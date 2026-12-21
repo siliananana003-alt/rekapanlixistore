@@ -1162,3 +1162,14 @@
 @media screen and (min-width: 900px) {
   #fabAdd { display: block !important; position: fixed; left: calc(var(--sw) + 14px); bottom: 22px; }
 }
+
+/* kotak tanggal versi mungil, pita khas LiXi di pojok seperti di logo */
+.dx-datebox { position: relative; max-width: 520px; margin: 8px auto 12px; padding: 8px 8px 7px; border-radius: 22px; }
+.dx-datebox .dx-bow { position: absolute; top: -11px; right: -4px; width: 30px; height: 30px; transform: rotate(12deg); }
+.dx-datebox .dx-datehead { margin-bottom: 11px; font-size: 12.5px; }
+.dx-datebox .dx-week { gap: 5px; }
+.dx-datebox .dx-day { min-height: 0; padding: 4px 0 11px; }
+.dx-datebox .dx-day small { font-size: 9.5px; }
+.dx-datebox .dx-day strong { font-size: 14px; }
+.dx-datebox .dx-day.is-today::before { top: -8px; left: calc(50% - 8px); width: 6px; height: 12px; box-shadow: 10px 0 0 var(--p); }
+.dx-datebox .dx-day.has-tx::after { bottom: 0; font-size: 9px; }

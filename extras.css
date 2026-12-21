@@ -1148,3 +1148,17 @@
   .page .tablewrap table.lx-tx-table tbody td:last-child { white-space: nowrap; }
   .page .tablewrap table.lx-tx-table .btn.light.lx-ibtn { width: 30px; height: 30px; margin: 0 3px 0 0 !important; }
 }
+
+/* ===== Dashboard: kotak tanggal imut + tombol + di laptop ===== */
+.dx-datebox { margin-bottom: 14px; padding: 14px 10px 12px; border-radius: 28px; border: 2px dashed var(--p3); background: linear-gradient(170deg, var(--p2), var(--panel)); }
+.dx-datehead { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 18px; font-family: var(--fh); font-size: 16px; font-weight: 700; color: var(--ink); text-align: center; }
+.dx-datebox .dx-week { margin-bottom: 0; }
+.dx-datebox .dx-day { position: relative; overflow: visible; border-radius: 99px; padding: 10px 0 17px; background: var(--panel); }
+.dx-datebox .dx-day.is-today { background: var(--p); border-color: var(--p); color: #fff; }
+.dx-datebox .dx-day.is-today small, .dx-datebox .dx-day.is-today strong { color: #fff; }
+.dx-datebox .dx-day.is-today::before { content: ""; position: absolute; top: -12px; left: calc(50% - 11px); width: 9px; height: 18px; border-radius: 50%; background: var(--p); box-shadow: 13px 0 0 var(--p); }
+.dx-datebox .dx-day.has-tx::after { content: "\2665"; position: absolute; left: 0; right: 0; bottom: 2px; width: auto; height: auto; background: none; color: var(--p); font-size: 11px; text-align: center; }
+.dx-datebox .dx-day.is-today.has-tx::after { color: #fff; }
+@media screen and (min-width: 900px) {
+  #fabAdd { display: block !important; position: fixed; left: calc(var(--sw) + 14px); bottom: 22px; }
+}

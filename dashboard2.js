@@ -30,16 +30,6 @@
     return m;
   }
 
-  function weekStrip(list) {
-    var now = new Date(), idx = (now.getDay() + 6) % 7, todayKey = localDateString(now), out = '';
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - idx + i), key = localDateString(d), cnt = 0, pr = 0;
-      list.forEach(function (t) { if (String(t.transaction_date || '').slice(0, 10) === key) { cnt++; pr += num(t.price) - num(t.cost); } });
-      out += '<button type="button" class="dx-day' + (key === todayKey ? ' is-today' : '') + (cnt ? ' has-tx' : '') + '" data-day="' + key + '" data-cnt="' + cnt + '" data-pr="' + pr + '" aria-label="' + DAYS[d.getDay()] + ' ' + d.getDate() + ', ' + cnt + ' transaksi">' +
-        '<small>' + DAYS[d.getDay()] + '</small><strong>' + d.getDate() + '</strong></button>';
-    }
-    return '<div class="dx-week" role="group" aria-label="Minggu ini">' + out + '</div>';
-  }
   function miniBars(rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return r.count; }).concat([1]));
     return '<div class="dx-bars" role="img" aria-label="Jumlah order 6 bulan terakhir">' + rows.map(function (r, i) {
@@ -71,15 +61,24 @@
     var seg = function (v) { return n ? (v / n * 100).toFixed(1) : 0; };
     var dateTxt = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-    // Urutan: kotak tanggal, Target Omzet (dipindah ke sini), lalu kartu ringkasan
-    var box = byId('dashDate'), goal = sec.querySelector('.goal-card');
-    if (!box) {
-      box = document.createElement('div'); box.id = 'dashDate'; box.className = 'dx dx-datebox';
-      sec.insertBefore(box, sec.firstChild);
-      if (goal) sec.insertBefore(goal, box.nextSibling);
-      sec.insertBefore(host, (goal || box).nextSibling);
+    // Target Omzet dipindah ke paling atas, kartu ringkasan tepat di bawahnya
+    var goal = sec.querySelector('.goal-card');
+    if (goal && !goal.dataset.moved) {
+      goal.dataset.moved = '1';
+      sec.insertBefore(goal, sec.firstChild);
+      sec.insertBefore(host, goal.nextSibling);
     }
-    box.innerHTML = '<div class="dx-datehead">' + ic('i-bow', 'dx-bow') + esc(dateTxt) + '</div>' + weekStrip(list);
+
+    // Stiker tanggal hari ini, di atas Target Omzet
+    var tgl = byId('dashToday'), now = new Date();
+    if (!tgl) {
+      tgl = document.createElement('div'); tgl.id = 'dashToday'; tgl.className = 'dx-today';
+      sec.insertBefore(tgl, sec.firstChild);
+    }
+    var fmt = function (o) { return now.toLocaleDateString('id-ID', o); };
+    tgl.innerHTML = '<span class="dx-cal"><small>' + fmt({ month: 'short' }) + '</small><b>' + now.getDate() + '</b></span>' +
+      '<span class="dx-todaytx"><b>' + fmt({ weekday: 'long' }) + ' ♡</b><small>' + fmt({ day: 'numeric', month: 'long', year: 'numeric' }) + '</small></span>' +
+      ic('i-bunny', 'dx-bunny') + ic('i-bow', 'dx-bow');
 
     host.innerHTML =
       '<div class="dx-cards">' +
@@ -106,7 +105,6 @@
         }
       }
       host.addEventListener('click', onClick);
-      box.addEventListener('click', onClick);
     }
     var from = keys[0];
     if (window.lxStat && window.lxStat.ensure) window.lxStat.ensure(from).then(function (fetched) { if (fetched) render(); });

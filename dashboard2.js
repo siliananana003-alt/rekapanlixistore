@@ -71,9 +71,17 @@
     var seg = function (v) { return n ? (v / n * 100).toFixed(1) : 0; };
     var dateTxt = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-    host.innerHTML = weekStrip(list) +
-      '<div class="panel dx-hero"><div class="dx-herotx"><h2>Rekapanku</h2><div class="dx-date">' + esc(dateTxt) + '</div>' +
-        '<div class="dx-chips"><button type="button" class="dx-chip is-main" data-act="new">Catat transaksi baru</button></div></div></div>' +
+    // Urutan: kotak tanggal, Target Omzet (dipindah ke sini), lalu kartu ringkasan
+    var box = byId('dashDate'), goal = sec.querySelector('.goal-card');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'dashDate'; box.className = 'dx dx-datebox';
+      sec.insertBefore(box, sec.firstChild);
+      if (goal) sec.insertBefore(goal, box.nextSibling);
+      sec.insertBefore(host, (goal || box).nextSibling);
+    }
+    box.innerHTML = '<div class="dx-datehead"><span aria-hidden="true">🎀</span>' + esc(dateTxt) + '<span aria-hidden="true">🎀</span></div>' + weekStrip(list);
+
+    host.innerHTML =
       '<div class="dx-cards">' +
         '<div class="panel dx-card"><div class="dx-lbl">Total order</div><div class="dx-big">' + total + '</div>' + miniBars(rows) + '</div>' +
         '<div class="panel dx-card"><div class="dx-lbl">Order aktif</div><div class="dx-big">' + c.Aktif + '</div>' +
@@ -88,7 +96,7 @@
 
     if (!bound) {
       bound = true;
-      host.addEventListener('click', function (e) {
+      function onClick(e) {
         var day = e.target.closest && e.target.closest('[data-day]'), act = e.target.closest && e.target.closest('[data-act]');
         if (day) {
           var cnt = +day.dataset.cnt, d = new Date(day.dataset.day + 'T00:00:00');
@@ -96,7 +104,9 @@
         } else if (act) {
           if (act.dataset.act === 'new') { if (typeof openTx === 'function') openTx(); } else page('expired');
         }
-      });
+      }
+      host.addEventListener('click', onClick);
+      box.addEventListener('click', onClick);
     }
     var from = keys[0];
     if (window.lxStat && window.lxStat.ensure) window.lxStat.ensure(from).then(function (fetched) { if (fetched) render(); });

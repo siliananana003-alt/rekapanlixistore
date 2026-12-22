@@ -89,15 +89,24 @@
       var label = DAYS[day.getDay()] + ' ' + day.getDate() + ': ' + x.n + ' transaksi, ' + x.end + ' berakhir';
       week += '<button type="button" class="dx-day' + (key === today ? ' is-today' : '') + (x.n ? ' has-tx' : '') + (x.end ? ' has-end' : '') +
         '" data-day="' + key + '" data-cnt="' + x.n + '" data-pr="' + x.pr + '" data-end="' + x.end + '" aria-label="' + label + '"><small>' +
-        DAYS[day.getDay()] + '</small><strong>' + day.getDate() + '</strong></button>';
+        DAYS[day.getDay()] + '</small><strong>' + day.getDate() + '</strong>' + (x.n ? '<em class="dx-n">♥ ' + x.n + '</em>' : '') +
+        (x.end ? '<em class="dx-end">' + x.end + '</em>' : '') + '</button>';
     }
-    var h = info(today);
+    var h = info(today), next = info(localDateString(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)));
+    var untung = typeof hideMoney !== 'undefined' && hideMoney ? 'Rp ••••••' : rp(h.pr);
+    var tile = function (cls, act, icon, angka, judul, ket) {
+      return '<button type="button" class="dx-tile ' + cls + '" data-act="' + act + '">' + ic(icon) + '<span><b>' + angka + '</b> ' + judul + '<small>' + ket + '</small></span></button>';
+    };
     tgl.innerHTML = ic('i-bow', 'dx-bow') +
-      '<div class="dx-datehead">' + ic('i-bunny') + '<span>' + now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' ♡</span></div>' +
+      '<div class="dx-datehead"><i class="dx-mascot">' + ic('i-bunny') + '</i><span>' + now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
+      ' ♡<small>' + (h.end ? 'Yuk ingatkan pelanggan yang habis hari ini' : 'Semangat jualannya, hari ini aman') + '</small></span>' +
+      '<button type="button" class="btn dx-add" data-act="new">+ Catat</button></div>' +
       '<div class="dx-week">' + week + '</div>' +
-      '<div class="dx-todaybar"><span>' + (h.n ? h.n + ' order hari ini' : 'Belum ada order hari ini') + '</span>' +
-      (h.end ? '<button type="button" class="dx-chip" data-act="expired">' + h.end + ' berakhir hari ini</button>' : '') +
-      '<button type="button" class="btn flex-mini" data-act="new">+ Catat</button></div>';
+      '<div class="dx-tiles">' +
+        tile('t-pink', 'today', 'i-heart', h.n, 'order hari ini', 'Untung ' + untung) +
+        tile('t-peach', 'expired', 'i-bell', h.end, 'habis hari ini', h.end ? 'Ketuk untuk ingatkan' : 'Tidak ada') +
+        tile('t-lilac', 'expired', 'i-sparkle', next.end, 'habis besok', next.end ? 'Siapkan pengingatnya' : 'Tidak ada') +
+      '</div>';
 
     host.innerHTML =
       '<div class="dx-cards">' +
@@ -122,7 +131,10 @@
           toast(DAYS[d.getDay()] + ' ' + d.getDate() + ': ' + (cnt ? cnt + ' transaksi, untung ' + money : 'belum ada transaksi') +
             (+day.dataset.end ? ', ' + day.dataset.end + ' langganan berakhir' : ''));
         } else if (act) {
-          if (act.dataset.act === 'new') { if (typeof openTx === 'function') openTx(); } else page('expired');
+          var k = act.dataset.act;
+          if (k === 'new') { if (typeof openTx === 'function') openTx(); }
+          else if (k === 'today') { if (typeof window.lxShowToday === 'function') window.lxShowToday(); else page('transaksi'); }
+          else page('expired');
         }
       }
       host.addEventListener('click', onClick);

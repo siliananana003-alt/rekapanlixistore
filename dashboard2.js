@@ -76,9 +76,9 @@
       sec.insertBefore(tgl, sec.firstChild);
     }
     var info = function (key) {
-      var r = { n: 0, pr: 0, end: 0 };
+      var r = { n: 0, om: 0, pr: 0, end: 0 };
       list.forEach(function (t) {
-        if (String(t.transaction_date || '').slice(0, 10) === key) { r.n++; r.pr += num(t.price) - num(t.cost); }
+        if (String(t.transaction_date || '').slice(0, 10) === key) { r.n++; r.om += num(t.price); r.pr += num(t.price) - num(t.cost); }
         if (String(t.expire_date || '').slice(0, 10) === key) r.end++;
       });
       return r;
@@ -92,20 +92,26 @@
         DAYS[day.getDay()] + '</small><strong>' + day.getDate() + '</strong>' + (x.n ? '<em class="dx-n">♥ ' + x.n + '</em>' : '') +
         (x.end ? '<em class="dx-end">' + x.end + '</em>' : '') + '</button>';
     }
-    var h = info(today), next = info(localDateString(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)));
+    var h = info(today);
+    var omzet = typeof hideMoney !== 'undefined' && hideMoney ? 'Rp ••••••' : rp(h.om);
     var untung = typeof hideMoney !== 'undefined' && hideMoney ? 'Rp ••••••' : rp(h.pr);
     var tile = function (cls, act, icon, angka, judul, ket) {
       return '<button type="button" class="dx-tile ' + cls + '" data-act="' + act + '">' + ic(icon) + '<span><b>' + angka + '</b> ' + judul + '<small>' + ket + '</small></span></button>';
     };
+    // Total transaksi bulan terpilih: ambil dari kartu #dCount supaya angkanya selalu sama
+    var countEl = byId('dCount'), monthCount = countEl ? parseInt(countEl.textContent, 10) || 0 : rows[5].count;
+    var monthTile = '<button type="button" class="dx-tile dx-month" data-act="month">' + ic('i-mail') +
+      '<span>Transaksi ' + esc(mLong(cur)) + '<small>' + esc(mLong(keys[4])) + ': ' + rows[4].count + ' transaksi</small></span>' +
+      '<b>' + monthCount + '</b></button>';
+
     tgl.innerHTML = ic('i-bow', 'dx-bow') +
       '<div class="dx-datehead"><i class="dx-mascot">' + ic('i-bunny') + '</i><span>' + now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
       ' ♡<small>' + (h.end ? 'Yuk ingatkan pelanggan yang habis hari ini' : 'Semangat jualannya, hari ini aman') + '</small></span>' +
       '<button type="button" class="btn dx-add" data-act="new">+ Catat</button></div>' +
       '<div class="dx-week">' + week + '</div>' +
+      monthTile +
       '<div class="dx-tiles">' +
-        tile('t-pink', 'today', 'i-heart', h.n, 'order hari ini', 'Untung ' + untung) +
-        tile('t-peach', 'expired', 'i-bell', h.end, 'habis hari ini', h.end ? 'Ketuk untuk ingatkan' : 'Tidak ada') +
-        tile('t-lilac', 'expired', 'i-sparkle', next.end, 'habis besok', next.end ? 'Siapkan pengingatnya' : 'Tidak ada') +
+        tile('t-pink', 'today', 'i-heart', h.n, 'order hari ini', 'Omzet ' + omzet + ', untung ' + untung) +
       '</div>';
 
     host.innerHTML =
@@ -134,6 +140,7 @@
           var k = act.dataset.act;
           if (k === 'new') { if (typeof openTx === 'function') openTx(); }
           else if (k === 'today') { if (typeof window.lxShowToday === 'function') window.lxShowToday(); else page('transaksi'); }
+          else if (k === 'month') page('transaksi');
           else page('expired');
         }
       }

@@ -1173,3 +1173,35 @@
 .dx-datebox .dx-day strong { font-size: 14px; }
 .dx-datebox .dx-day.is-today::before { top: -8px; left: calc(50% - 8px); width: 6px; height: 12px; box-shadow: 10px 0 0 var(--p); }
 .dx-datebox .dx-day.has-tx::after { bottom: 0; font-size: 9px; }
+/* kotak tanggal: tombol hari, penanda langganan berakhir, baris hari ini */
+.dx-datebox .dx-day { cursor: pointer; font: inherit; color: var(--ink); border: 2px solid var(--p3); display: flex; flex-direction: column; align-items: center; }
+.dx-datebox .dx-day.has-end { border-style: dashed; border-color: var(--red); }
+.dx-datehead .ic { width: 22px; height: 22px; }
+.dx-todaybar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.dx-chip { font: inherit; cursor: pointer; padding: 4px 10px; border-radius: 99px; border: 2px dashed var(--red); background: var(--panel); color: var(--ink); }
+/* HP & tablet: keterangan di baris sendiri, dua tombol sejajar dan sama tinggi */
+.dx-todaybar > span { flex-basis: 100%; text-align: center; }
+.dx-datebox .dx-todaybar button { min-height: 40px; margin: 0; padding-top: 0; padding-bottom: 0; }
+@media (max-width: 360px) { .dx-datebox .dx-week { gap: 3px; } }
+
+/* ===== Dashboard: Transaksi Terbaru jadi kartu stiker ===== */
+.tablewrap:has(#recent) { overflow: visible; }
+.tablewrap:has(#recent) table { display: block; min-width: 0; }
+.tablewrap:has(#recent) thead { display: none; }
+.tablewrap #recent { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; padding-top: 8px; }
+.tablewrap #recent tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nama untung" "produk status" "tgl status"; align-content: center; gap: 3px 8px; margin: 0; padding: 12px 12px 12px 66px; border: 2px dashed var(--p3); border-radius: 22px; background: linear-gradient(135deg, var(--p2), var(--panel) 70%); box-shadow: 0 4px 0 var(--p3); }
+.tablewrap #recent td { display: block; padding: 0; border: 0; text-align: left; white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+.tablewrap #recent td::before { content: none; }
+.tablewrap #recent td:nth-child(1) { grid-area: tgl; font-size: 11px; font-weight: 700; color: var(--muted); }
+.tablewrap #recent td:nth-child(2) { grid-area: nama; font-size: 14px; }
+.tablewrap #recent td:nth-child(3) { grid-area: produk; font-size: 12.5px; font-weight: 700; }
+.tablewrap #recent td:nth-child(4) { grid-area: untung; justify-self: end; }
+.tablewrap #recent td:nth-child(5) { grid-area: status; justify-self: end; align-self: end; }
+#recent .lx-av { display: grid; place-items: center; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: var(--panel); border: 2px solid var(--p3); }
+#recent .lx-av .ic { width: 30px; height: 30px; }
+#recent .badge .ic { width: 18px; height: 18px; margin: -3px 0; }
+#recent .badge::before { content: none; }
+#recent tr:first-child::after { content: "\2665 terbaru"; position: absolute; top: -9px; left: 12px; padding: 1px 9px; border-radius: 99px; background: var(--p); color: #fff; font-size: 10px; font-weight: 800; }
+#recent td[colspan] { grid-column: 1 / -1; text-align: center; }
+#recent tr:has(td[colspan]) { display: block; padding: 12px; }
+#recent tr:has(td[colspan])::after { content: none; }

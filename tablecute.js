@@ -125,6 +125,23 @@
     });
   }
 
+  // Transaksi Terbaru di Dashboard: avatar, pil untung, dan ikon status
+  function enhanceRecent() {
+    var body = byId('recent');
+    if (!body) return;
+    [].forEach.call(body.rows, function (tr, i) {
+      var td = tr.cells, t = (txs || [])[i];
+      if (td.length < 5 || !t) return;
+      addAvatar(td[1], digits(t.customer_wa) || String(t.customer_name || '?').trim().toLowerCase());
+      if (!td[3].querySelector('.lx-profit')) {
+        var neg = Number(t.price) < Number(t.cost);
+        td[3].innerHTML = '<span class="lx-profit' + (neg ? ' lx-neg' : '') + '">' + ic('i-boba') + td[3].textContent + '</span>';
+      }
+      var bd = td[4].querySelector('.badge');
+      if (bd && !bd.querySelector('.ic')) bd.insertAdjacentHTML('afterbegin', ic(bd.classList.contains('bactive') ? 'i-sun' : bd.classList.contains('bsoon') ? 'i-bell' : 'i-ghost'));
+    });
+  }
+
   function wrap(name, fn) {
     var orig = window[name];
     if (typeof orig !== 'function') return;
@@ -136,6 +153,7 @@
   }
 
   document.body.insertAdjacentHTML('beforeend', '<svg id="lxTableSprite" width="0" height="0" style="position:absolute" aria-hidden="true">' + SPRITE + '</svg>');
+  wrap('renderDash', enhanceRecent);
   wrap('renderTx', enhanceTx);
   wrap('renderCustomers', enhanceCustomers);
 })();

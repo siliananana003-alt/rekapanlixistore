@@ -1235,3 +1235,13 @@
   .cards .kawaii-card .k-value { font-size: 14px; padding: 0 8px; }
   .cards .kawaii-card .k-icon { right: 7px; width: 28px; height: 28px; padding: 2px; }
 }
+/* Laptop: lima kartu sejajar sama lebar. Mengikuti lebar area kartu, bukan lebar layar. */
+.cards { container-type: inline-size; }
+@container (min-width: 520px) {
+  .cards > .kawaii-card { flex: 1 1 calc(33.333% - 8px); }
+}
+@container (min-width: 720px) {
+  .cards > .kawaii-card { flex: 1 1 0; min-width: 0; padding-right: 42px; }
+  .cards .kawaii-card .k-icon { right: 8px; width: 30px; height: 30px; padding: 3px; }
+  .cards .kawaii-card .k-value { font-size: 15px; padding: 0 8px; }
+}

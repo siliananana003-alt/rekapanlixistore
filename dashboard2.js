@@ -97,11 +97,18 @@
     var tile = function (cls, act, icon, angka, judul, ket) {
       return '<button type="button" class="dx-tile ' + cls + '" data-act="' + act + '">' + ic(icon) + '<span><b>' + angka + '</b> ' + judul + '<small>' + ket + '</small></span></button>';
     };
+    // Total transaksi bulan terpilih: ambil dari kartu #dCount supaya angkanya selalu sama
+    var countEl = byId('dCount'), monthCount = countEl ? parseInt(countEl.textContent, 10) || 0 : rows[5].count;
+    var monthTile = '<button type="button" class="dx-tile dx-month" data-act="month">' + ic('i-mail') +
+      '<span>Transaksi ' + esc(mLong(cur)) + '<small>' + esc(mLong(keys[4])) + ': ' + rows[4].count + ' transaksi</small></span>' +
+      '<b>' + monthCount + '</b></button>';
+
     tgl.innerHTML = ic('i-bow', 'dx-bow') +
       '<div class="dx-datehead"><i class="dx-mascot">' + ic('i-bunny') + '</i><span>' + now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) +
       ' ♡<small>' + (h.end ? 'Yuk ingatkan pelanggan yang habis hari ini' : 'Semangat jualannya, hari ini aman') + '</small></span>' +
       '<button type="button" class="btn dx-add" data-act="new">+ Catat</button></div>' +
       '<div class="dx-week">' + week + '</div>' +
+      monthTile +
       '<div class="dx-tiles">' +
         tile('t-pink', 'today', 'i-heart', h.n, 'order hari ini', 'Untung ' + untung) +
         tile('t-peach', 'expired', 'i-bell', h.end, 'habis hari ini', h.end ? 'Ketuk untuk ingatkan' : 'Tidak ada') +
@@ -134,6 +141,7 @@
           var k = act.dataset.act;
           if (k === 'new') { if (typeof openTx === 'function') openTx(); }
           else if (k === 'today') { if (typeof window.lxShowToday === 'function') window.lxShowToday(); else page('transaksi'); }
+          else if (k === 'month') page('transaksi');
           else page('expired');
         }
       }

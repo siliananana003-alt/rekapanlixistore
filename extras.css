@@ -1219,25 +1219,19 @@
 .dx-tile:focus-visible, .dx-day:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; }
 @media (max-width: 420px) { .dx-datebox { padding-left: 8px; padding-right: 8px; } .dx-datebox .dx-week { gap: 3px; } .dx-datebox .dx-datehead { font-size: 13.5px; } .dx-mascot { display: none; } }
 
-/* ===== Dashboard: kartu ringkasan berjahit, maskot dalam gelembung ===== */
-.cards > .kawaii-card { min-height: 128px; padding: 36px 92px 16px 18px; outline: 2px dashed rgba(190,105,145,.35); outline-offset: -9px; gap: 6px; }
-.cards .kawaii-card .k-title { opacity: 1; color: var(--ink); font-size: 12.5px; }
+/* ===== Dashboard: kartu ringkasan ringkas (HP, tablet, laptop) ===== */
+.cards { display: flex; flex-wrap: wrap; gap: 8px; }
+.cards > .kawaii-card { flex: 1 1 180px; min-height: 0; padding: 9px 50px 9px 14px; gap: 3px; border-width: 2px; border-radius: 20px; box-shadow: 0 4px 0 rgba(174,147,179,.2); outline: 1.5px dashed rgba(190,105,145,.35); outline-offset: -6px; }
+.cards .kawaii-card::after { content: none; }
+.cards .kawaii-card .k-mini { display: none; }
+.cards .kawaii-card .k-title { opacity: 1; color: var(--ink); font-size: 11.5px; line-height: 1.25; }
 .cards .kawaii-card .k-title::after { content: " ♡"; color: var(--p); }
-.cards .kawaii-card .k-value { align-self: flex-start; max-width: 100%; padding: 2px 14px; border-radius: 99px; background: var(--panel); box-shadow: 0 3px 0 rgba(174,147,179,.25); font-size: 20px; }
-.cards .kawaii-card::before { order: 3; position: relative; z-index: 1; font-size: 11px; font-weight: 800; color: var(--muted); }
-.cards .kawaii-card:has(#dOmzetToday)::before { content: "☀ Rezeki yang masuk hari ini"; }
-.cards .kawaii-card:has(#dProfitToday)::before { content: "✿ Cuan bersih hari ini"; }
-.cards .kawaii-card:has(#dProfitWeek)::before { content: "✧ Senin sampai Minggu"; }
-.cards .kawaii-card:has(#dCustTotal)::before { content: "ʚ♡ɞ Sudah mampir bulan ini"; }
-.cards .kawaii-card:has(#dRepeatCust)::before { content: "❀ Selamat datang, teman baru!"; }
-.cards .kawaii-card:has(#dRepeatCust) { grid-column: 1 / -1; }
-.cards .kawaii-card .k-icon { right: 16px; top: 50%; bottom: auto; width: 62px; height: 62px; box-sizing: border-box; padding: 9px; border-radius: 50%; background: var(--panel); border: 2px dashed var(--p3); box-shadow: 0 0 0 5px rgba(255,255,255,.55); transform: translateY(-50%) rotate(-6deg); }
-.cards .kawaii-card:hover .k-icon { transform: translateY(-50%) rotate(8deg) scale(1.06); }
+.cards .kawaii-card .k-value { align-self: flex-start; padding: 0 10px; border-radius: 99px; background: var(--panel); font-size: 16px; white-space: nowrap; overflow-wrap: normal; }
+.cards .kawaii-card .k-icon { right: 10px; top: 50%; bottom: auto; width: 36px; height: 36px; box-sizing: border-box; padding: 4px; border-radius: 50%; background: var(--panel); border: 1.5px dashed var(--p3); transform: translateY(-50%) rotate(-6deg); }
+.cards .kawaii-card:hover .k-icon { transform: translateY(-50%) rotate(8deg); }
 @media (max-width: 600px) {
-  .cards > .kawaii-card { min-height: 116px; padding: 34px 58px 14px 13px; outline-offset: -7px; }
-  .cards .kawaii-card .k-icon { right: 10px; width: 44px; height: 44px; padding: 5px; box-shadow: none; }
-  .cards .kawaii-card .k-value { font-size: 15px; padding: 2px 9px; }
-  .cards .kawaii-card::before { font-size: 9.5px; }
+  .cards > .kawaii-card { flex-basis: calc(50% - 4px); padding: 8px 38px 8px 11px; }
+  .cards .kawaii-card .k-title { font-size: 10.5px; }
+  .cards .kawaii-card .k-value { font-size: 14px; padding: 0 8px; }
+  .cards .kawaii-card .k-icon { right: 7px; width: 28px; height: 28px; padding: 2px; }
 }
-.cards .kawaii-card .k-value { white-space: nowrap; overflow-wrap: normal; }
-@media (min-width: 601px) { .cards, .dash-grid-kawaii > .cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }

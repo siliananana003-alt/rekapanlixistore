@@ -1269,3 +1269,7 @@
 .dx-month .dx-big small{font-size:13px;color:var(--muted)}
 .dx-month .dx-note{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px}
 .dx-month .dx-all{margin-top:8px;padding:4px 10px;border-radius:99px;background:var(--p2);text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+/* Pita total transaksi bulan ini (kotak tanggal Dashboard) */
+.dx-datebox .dx-month { width: 100%; box-sizing: border-box; margin-top: 12px; background: linear-gradient(100deg, var(--p2), var(--panel)); border-style: solid; }
+.dx-month > span { flex: 1; min-width: 0; font-size: 14px; }
+.dx-datebox .dx-month > b { display: flex; align-items: center; justify-content: center; min-width: 52px; height: 44px; padding: 0 10px; border-radius: 99px; background: var(--p); color: #fff; font-size: 22px; box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--p3); margin-right: 5px; }

@@ -69,16 +69,35 @@
       sec.insertBefore(host, goal.nextSibling);
     }
 
-    // Stiker tanggal hari ini, di atas Target Omzet
-    var tgl = byId('dashToday'), now = new Date();
+    // Kotak tanggal LiXi: minggu ini, ringkasan hari ini, dan tombol catat
+    var tgl = byId('dashToday'), now = new Date(), today = localDateString(now);
     if (!tgl) {
-      tgl = document.createElement('div'); tgl.id = 'dashToday'; tgl.className = 'dx-today';
+      tgl = document.createElement('div'); tgl.id = 'dashToday'; tgl.className = 'dx-datebox';
       sec.insertBefore(tgl, sec.firstChild);
     }
-    var fmt = function (o) { return now.toLocaleDateString('id-ID', o); };
-    tgl.innerHTML = '<span class="dx-cal"><small>' + fmt({ month: 'short' }) + '</small><b>' + now.getDate() + '</b></span>' +
-      '<span class="dx-todaytx"><b>' + fmt({ weekday: 'long' }) + ' ♡</b><small>' + fmt({ day: 'numeric', month: 'long', year: 'numeric' }) + '</small></span>' +
-      ic('i-bunny', 'dx-bunny') + ic('i-bow', 'dx-bow');
+    var info = function (key) {
+      var r = { n: 0, pr: 0, end: 0 };
+      list.forEach(function (t) {
+        if (String(t.transaction_date || '').slice(0, 10) === key) { r.n++; r.pr += num(t.price) - num(t.cost); }
+        if (String(t.expire_date || '').slice(0, 10) === key) r.end++;
+      });
+      return r;
+    };
+    var week = '', monday = now.getDate() - ((now.getDay() + 6) % 7);
+    for (var w = 0; w < 7; w++) {
+      var day = new Date(now.getFullYear(), now.getMonth(), monday + w), key = localDateString(day), x = info(key);
+      var label = DAYS[day.getDay()] + ' ' + day.getDate() + ': ' + x.n + ' transaksi, ' + x.end + ' berakhir';
+      week += '<button type="button" class="dx-day' + (key === today ? ' is-today' : '') + (x.n ? ' has-tx' : '') + (x.end ? ' has-end' : '') +
+        '" data-day="' + key + '" data-cnt="' + x.n + '" data-pr="' + x.pr + '" data-end="' + x.end + '" aria-label="' + label + '"><small>' +
+        DAYS[day.getDay()] + '</small><strong>' + day.getDate() + '</strong></button>';
+    }
+    var h = info(today);
+    tgl.innerHTML = ic('i-bow', 'dx-bow') +
+      '<div class="dx-datehead">' + ic('i-bunny') + '<span>' + now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' ♡</span></div>' +
+      '<div class="dx-week">' + week + '</div>' +
+      '<div class="dx-todaybar"><span>' + (h.n ? h.n + ' order hari ini' : 'Belum ada order hari ini') + '</span>' +
+      (h.end ? '<button type="button" class="dx-chip" data-act="expired">' + h.end + ' berakhir hari ini</button>' : '') +
+      '<button type="button" class="btn flex-mini" data-act="new">+ Catat</button></div>';
 
     host.innerHTML =
       '<div class="dx-cards">' +
@@ -99,12 +118,15 @@
         var day = e.target.closest && e.target.closest('[data-day]'), act = e.target.closest && e.target.closest('[data-act]');
         if (day) {
           var cnt = +day.dataset.cnt, d = new Date(day.dataset.day + 'T00:00:00');
-          toast(DAYS[d.getDay()] + ' ' + d.getDate() + ': ' + (cnt ? cnt + ' transaksi, untung ' + rp(+day.dataset.pr) : 'belum ada transaksi'));
+          var money = typeof hideMoney !== 'undefined' && hideMoney ? 'Rp ••••••' : rp(+day.dataset.pr);
+          toast(DAYS[d.getDay()] + ' ' + d.getDate() + ': ' + (cnt ? cnt + ' transaksi, untung ' + money : 'belum ada transaksi') +
+            (+day.dataset.end ? ', ' + day.dataset.end + ' langganan berakhir' : ''));
         } else if (act) {
           if (act.dataset.act === 'new') { if (typeof openTx === 'function') openTx(); } else page('expired');
         }
       }
       host.addEventListener('click', onClick);
+      tgl.addEventListener('click', onClick);
     }
     var from = keys[0];
     if (window.lxStat && window.lxStat.ensure) window.lxStat.ensure(from).then(function (fetched) { if (fetched) render(); });

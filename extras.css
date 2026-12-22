@@ -1173,17 +1173,6 @@
 .dx-datebox .dx-day strong { font-size: 14px; }
 .dx-datebox .dx-day.is-today::before { top: -8px; left: calc(50% - 8px); width: 6px; height: 12px; box-shadow: 10px 0 0 var(--p); }
 .dx-datebox .dx-day.has-tx::after { bottom: 0; font-size: 9px; }
-/* kotak tanggal: tombol hari, penanda langganan berakhir, baris hari ini */
-.dx-datebox .dx-day { cursor: pointer; font: inherit; color: var(--ink); border: 2px solid var(--p3); display: flex; flex-direction: column; align-items: center; }
-.dx-datebox .dx-day.has-end { border-style: dashed; border-color: var(--red); }
-.dx-datehead .ic { width: 22px; height: 22px; }
-.dx-todaybar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
-.dx-chip { font: inherit; cursor: pointer; padding: 4px 10px; border-radius: 99px; border: 2px dashed var(--red); background: var(--panel); color: var(--ink); }
-/* HP & tablet: keterangan di baris sendiri, dua tombol sejajar dan sama tinggi */
-.dx-todaybar > span { flex-basis: 100%; text-align: center; }
-.dx-datebox .dx-todaybar button { min-height: 40px; margin: 0; padding-top: 0; padding-bottom: 0; }
-@media (max-width: 360px) { .dx-datebox .dx-week { gap: 3px; } }
-
 /* ===== Dashboard: Transaksi Terbaru jadi kartu stiker ===== */
 .tablewrap:has(#recent) { overflow: visible; }
 .tablewrap:has(#recent) table { display: block; min-width: 0; }
@@ -1205,3 +1194,27 @@
 #recent td[colspan] { grid-column: 1 / -1; text-align: center; }
 #recent tr:has(td[colspan]) { display: block; padding: 12px; }
 #recent tr:has(td[colspan])::after { content: none; }
+
+/* ===== Kotak tanggal selebar Target Omzet ===== */
+.dx-datebox { max-width: none; width: 100%; box-sizing: border-box; margin: 10px 0 14px; padding: 18px 14px 14px; border-radius: 26px;
+  background: radial-gradient(circle at 8px 0, var(--p3) 7px, transparent 8px) 0 0 / 16px 10px repeat-x, linear-gradient(170deg, var(--p2), var(--panel) 75%); }
+.dx-datebox .dx-datehead { justify-content: flex-start; text-align: left; gap: 10px; margin-bottom: 14px; font-size: 16px; }
+.dx-datehead > span { flex: 1; min-width: 0; }
+.dx-datehead small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.dx-mascot { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--panel); border: 2px dashed var(--p); }
+.dx-datebox .dx-mascot .ic { width: 32px; height: 32px; }
+.dx-add { flex: none; min-height: 40px; margin: 0; }
+.dx-datebox .dx-day { cursor: pointer; font: inherit; color: var(--ink); border: 2px solid var(--p3); display: flex; flex-direction: column; align-items: center; min-height: 66px; padding: 7px 0 5px; border-radius: 22px; }
+.dx-datebox .dx-day.has-tx::after { content: none; }
+.dx-day em { font-style: normal; font-weight: 800; line-height: 1; }
+.dx-n { margin-top: 3px; font-size: 10px; color: var(--p); }
+.dx-day.is-today .dx-n { color: #fff; }
+.dx-end { position: absolute; top: -6px; right: -3px; min-width: 18px; padding: 3px 4px; box-sizing: border-box; border-radius: 99px; background: var(--red); color: #fff; font-size: 10px; }
+.dx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; margin-top: 12px; }
+.dx-tile { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; text-align: left; font: inherit; font-size: 13px; font-weight: 800; color: var(--ink); cursor: pointer; border: 2px dashed var(--p3); border-radius: 20px; background: var(--panel); box-shadow: 0 3px 0 var(--p3); }
+.dx-tile .ic { flex: none; width: 30px; height: 30px; }
+.dx-tile b { font-family: var(--fh); font-size: 20px; }
+.dx-tile small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+.t-pink { background: var(--p2); }
+.dx-tile:focus-visible, .dx-day:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; }
+@media (max-width: 420px) { .dx-datebox { padding-left: 8px; padding-right: 8px; } .dx-datebox .dx-week { gap: 3px; } .dx-datebox .dx-datehead { font-size: 13.5px; } .dx-mascot { display: none; } }

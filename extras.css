@@ -1339,31 +1339,33 @@
   .st-side { align-content: start; }
 }
 
-/* ===== Hiasan menu LiXi ===== */
+/* ===== Hiasan menu LiXi: buku diary ===== */
 .nav button { position: relative; }
-.nav button .ic { box-sizing: border-box; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 2px var(--p3); }
-.nav button.active .ic { box-shadow: 0 0 0 2px var(--p); }
-.nav button.active::after { content: "♡"; position: absolute; color: var(--p); font-weight: 800; line-height: 1; pointer-events: none; }
+.nav button .ic { transform: rotate(-6deg); }
+.nav button.active .ic { transform: rotate(6deg) scale(1.1); }
+.nav button.active::before { content: ""; position: absolute; top: -5px; left: 50%; width: 46px; height: 12px; margin-left: -23px; transform: rotate(-4deg); background: repeating-linear-gradient(45deg, var(--p) 0 5px, var(--p3) 5px 10px); opacity: .85; pointer-events: none; }
 
-/* Laptop: menu samping */
 @media (min-width: 900px) {
-  .side .logo { position: relative; border: 2px dashed var(--panel); outline: 3px solid var(--p3); }
-  .side .nav-label { display: flex; align-items: center; gap: 8px; color: var(--p); }
-  .side .nav-label::before { content: "♡"; }
-  .side .nav-label::after { content: ""; flex: 1; border-top: 2px dashed var(--p3); }
-  .side .nav button .ic { width: 36px; height: 36px; padding: 5px; flex: none; }
-  .side .nav button.active { outline: 2px dashed var(--p); outline-offset: -6px; }
-  .side .nav button.active::after { right: 18px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+  :root .side.side {
+    padding-left: 24px;
+    background:
+      radial-gradient(circle at 9px 14px, var(--p) 4px, var(--panel) 5px 6px, transparent 6.5px) left top/22px 30px repeat-y,
+      repeating-linear-gradient(transparent 0 27px, var(--p3) 27px 28px),
+      var(--panel); }
+  .side .logo { border: 2px dashed var(--p); border-radius: 8px 24px 8px 24px; transform: rotate(-1.5deg); }
+  .side .nav-label { width: max-content; padding: 3px 12px; background: var(--p3); color: var(--ink); transform: rotate(-3deg); }
+  .side .nav button[data-page] { background: var(--panel); border: 2px solid var(--p3); border-radius: 8px 18px 8px 18px; box-shadow: 3px 3px 0 var(--p3); }
+  .side .nav button.active[data-page] { background: var(--p2); border-color: var(--p); box-shadow: 3px 3px 0 var(--p); }
+  .side .nav button.active::after { content: "✿"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--p); font-size: 18px; }
 }
 
-/* HP dan tablet: bilah bawah berenda */
 @media (max-width: 899px) {
   :root .side.side {
-    padding-top: 15px; border-top: 0;
+    padding-top: 17px; border-top: 0;
     background:
-      radial-gradient(circle at 9px 0, var(--p3) 8px, transparent 8.5px) left top/18px 9px repeat-x,
-      linear-gradient(var(--panel), var(--p2)); }
-  .nav button .ic { width: 30px; height: 30px; padding: 4px; }
-  .nav button.active { outline: 2px dashed var(--p); outline-offset: -4px; }
-  .nav button.active::after { right: 3px; top: 2px; font-size: 11px; }
+      radial-gradient(circle at 11px 7px, var(--p) 3px, var(--p3) 4px 5px, transparent 5.5px) left top/22px 14px repeat-x,
+      var(--panel); }
+  .nav button[data-page] { border: 1.5px dashed var(--p3); border-radius: 6px 14px 6px 14px; }
+  .nav button.active[data-page] { border: 2px solid var(--p); background: var(--p2); }
+  .nav button.active::before { width: 30px; height: 9px; margin-left: -15px; }
 }

@@ -1330,3 +1330,11 @@
     linear-gradient(180deg, var(--panel), var(--p2)); }
 
 .st-seg .st-seginfo { margin-top: 8px; text-align: center; }
+
+/* Laptop: kartu Ringkasan setinggi kolom kanan */
+@media (min-width: 900px) {
+  .st-top { align-items: stretch; }
+  .st-top .st-sum { display: flex; flex-direction: column; }
+  .st-sum .st-sumrow { flex: 1; align-items: center; }
+  .st-side { align-content: start; }
+}

@@ -1295,3 +1295,46 @@
 /* Omzet & profit hari ini sudah digabung ke tombol "order hari ini" */
 #dashboard .cards .kawaii-card:has(#dOmzetToday),
 #dashboard .cards .kawaii-card:has(#dProfitToday) { display: none; }
+
+/* Bulan = label berpita, jam = kapsul bertelinga kelinci */
+.global-bar{padding-top:10px}
+.global-bar .month-control,.global-bar .clock-control{border:2px solid var(--p);border-radius:99px;outline:2px dashed var(--panel);outline-offset:-6px;box-shadow:0 4px 0 var(--p3);color:var(--ink);min-height:48px}
+.global-bar .month-control{background:repeating-linear-gradient(90deg,var(--p3) 0 8px,transparent 8px 16px),repeating-linear-gradient(0deg,var(--p3) 0 8px,var(--p2) 8px 16px)}
+.global-bar .month-control::before{content:"🎀";top:-13px;left:-4px;right:auto;font-size:21px;transform:rotate(-18deg);animation:none}
+.global-bar .month-control #globalMonth{background:var(--panel);border-radius:99px;padding:2px 12px;text-align:center;font-family:var(--fh);font-weight:600}
+.global-bar .clock-control{background:linear-gradient(180deg,var(--panel),var(--p2));padding-right:16px}
+.global-bar .clock-control::before{content:"";left:50%;top:-11px;width:9px;height:14px;margin-left:-11px;border-radius:50% 50% 0 0;background:var(--p);box-shadow:13px 0 0 var(--p);animation:none}
+.global-bar .clock-control #liveClockText{font-family:var(--fh);font-weight:600;font-size:17px}
+.global-bar .clock-control #liveClockText::after{content:" ♡";color:var(--p)}
+@media(max-width:600px){
+  .global-bar .month-control #globalMonth{padding:2px 6px}
+  .global-bar .clock-control{padding-right:10px}
+  .global-bar .clock-control #liveClockText{font-size:13px}
+  .global-bar .clock-control #liveClockText::after{content:none}
+}
+
+/* Statistik: segmentasi pelanggan di bawah "Order berjalan" */
+.st-side { display: grid; gap: 16px; min-width: 0; }
+.st-segrow { --seg: var(--p); display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 10px 12px; border: 2px dashed var(--p3); border-radius: 20px; }
+.st-segrow.is-vip { --seg: #f1c94d; }
+.st-segrow.is-new { --seg: #9aa0d4; }
+.st-segrow > i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--p2); box-shadow: 0 0 0 3px var(--seg); }
+.st-segrow > i .ic { width: 26px; height: 26px; }
+.st-segrow > div { flex: 1; min-width: 0; }
+.st-segrow p { display: flex; justify-content: space-between; margin: 0 0 5px; font-family: var(--fh); }
+.st-segbar { display: block; height: 9px; border-radius: 9px; background: var(--p2); overflow: hidden; }
+.st-segbar > span { display: block; height: 100%; border-radius: 9px; background: var(--seg); }
+.st-segrow small { display: block; margin-top: 4px; color: var(--muted); font-weight: 700; }
+
+/* Pita LiXi (bukan emoji) di label bulan */
+.global-bar .month-control::before { content: none; }
+.global-bar .month-control { position: relative; }
+.global-bar .month-control .lx-mbow { position: absolute; top: -14px; left: -6px; width: 30px; height: 30px; transform: rotate(-18deg); pointer-events: none; }
+
+/* Header: tenda belang diganti renda satu warna */
+.page:not(#dashboard)>.top {
+  background:
+    radial-gradient(circle, var(--panel) 2.5px, transparent 3px) left 6px/20px 8px repeat-x,
+    linear-gradient(var(--p3), var(--p3)) left top/100% 16px no-repeat,
+    radial-gradient(circle at 10px 0, var(--p3) 10px, transparent 10.5px) left 16px/20px 11px repeat-x,
+    linear-gradient(180deg, var(--panel), var(--p2)); }

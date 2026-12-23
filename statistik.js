@@ -175,6 +175,36 @@
   }
   function empty() { return '<div class="st-empty">' + ic('i-ghost') + '<span>Belum ada data di rentang ini.</span></div>'; }
 
+  // Segmentasi pelanggan sepanjang waktu, aturan tingkat sama dengan app: Repeat mulai 2, VIP mulai 5
+  function segCard() {
+    var map = {};
+    function add(wa, name, count, spend) {
+      var key = formatWA(wa || '') || String(name || '').trim().toLowerCase();
+      if (!key) return;
+      var o = map[key] || (map[key] = { n: 0, spend: 0 });
+      o.n += count; o.spend += spend;
+    }
+    if (typeof customerProfilesLoaded !== 'undefined' && customerProfilesLoaded) {
+      (customerProfiles || []).forEach(function (p) { add(p.customer_wa, p.customer_name, Number(p.purchase_count) || 0, Number(p.total_spend) || 0); });
+    } else {
+      (allTxs || []).forEach(function (t) { add(t.customer_wa, t.customer_name, 1, Number(t.price) || 0); });
+    }
+    var seg = [['vip', 'i-crown', 'VIP', '5+ pembelian'], ['rep', 'i-heart', 'Repeat', '2–4 pembelian'], ['new', 'i-sun', 'Baru', '1 pembelian']]
+      .map(function (a) { return { cls: a[0], icon: a[1], name: a[2], rule: a[3], c: 0, spend: 0 }; });
+    var all = 0;
+    Object.keys(map).forEach(function (k) {
+      var o = map[k], g = seg[o.n >= 5 ? 0 : o.n >= 2 ? 1 : 2];
+      g.c++; g.spend += o.spend; all++;
+    });
+    return '<div class="panel st-card st-seg"><h2 class="st-title">' + ic('i-heart') + ' Segmentasi pelanggan</h2>' +
+      (all ? seg.map(function (g) {
+        var pc = Math.round(g.c / all * 100);
+        return '<div class="st-segrow is-' + g.cls + '"><i>' + ic(g.icon) + '</i><div><p><b>' + g.name + '</b><strong>' + g.c + ' orang</strong></p>' +
+          '<span class="st-segbar"><span style="width:' + pc + '%"></span></span><small>' + g.rule + ' · ' + pc + '% · ' + rupiah(g.spend) + '</small></div></div>';
+      }).join('') + '<div class="st-note">Total ' + all + ' pelanggan, sepanjang waktu</div>'
+        : '<div class="st-note">Belum ada data pelanggan.</div>') + '</div>';
+  }
+
   function draw() {
     var top = byId('stTop'), ch = byId('stCharts'); if (!top || !ch) return;
     normalize();
@@ -207,8 +237,8 @@
             return '<div class="st-pf"><b>' + p[0] + '</b><span class="st-bar"><i style="width:' + w(p[1]) + '%"></i></span><strong>' + fmtRp(p[1]) + '</strong></div>';
           }).join('') +
         '</div></div>' +
-      '<div class="panel st-card st-run"><div class="st-runrow"><div><div class="st-lbl">Order berjalan</div><div class="st-big">' + run + ' / ' + total + '</div><div class="st-note">aktif + segera berakhir</div></div>' +
-        '<div class="st-ring st-ring-sm">' + ring(pct, 'Order berjalan ' + pct + ' persen') + '<div class="st-ringtx"><b>' + pct + '%</b></div></div></div></div></div>';
+      '<div class="st-side"><div class="panel st-card st-run"><div class="st-runrow"><div><div class="st-lbl">Order berjalan</div><div class="st-big">' + run + ' / ' + total + '</div><div class="st-note">aktif + segera berakhir</div></div>' +
+        '<div class="st-ring st-ring-sm">' + ring(pct, 'Order berjalan ' + pct + ' persen') + '<div class="st-ringtx"><b>' + pct + '%</b></div></div></div></div>' + segCard() + '</div></div>';
 
     var legend = '<div class="st-legend"><span><i class="d-a"></i>Modal</span><span><i class="d-b"></i>Penjualan</span><span><i class="d-c"></i>Untung</span></div>';
     var apps = topApps(keys), maxApp = apps.length ? apps[0].c : 1;

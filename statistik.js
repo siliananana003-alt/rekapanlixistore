@@ -197,13 +197,20 @@
       g.c++; g.spend += o.spend; all++;
     });
     return '<div class="panel st-card st-seg"><h2 class="st-title">' + ic('i-heart') + ' Segmentasi pelanggan</h2>' +
-      (all ? seg.map(function (g) {
+      (all ? '<div class="st-bubs">' + seg.map(function (g) {
         var pc = Math.round(g.c / all * 100);
-        return '<div class="st-segrow is-' + g.cls + '"><i>' + ic(g.icon) + '</i><div><p><b>' + g.name + '</b><strong>' + g.c + ' orang</strong></p>' +
-          '<span class="st-segbar"><span style="width:' + pc + '%"></span></span><small>' + g.rule + ' · ' + pc + '% · ' + rupiah(g.spend) + '</small></div></div>';
-      }).join('') + '<div class="st-note">Total ' + all + ' pelanggan, sepanjang waktu</div>'
+        var info = g.name + ' (' + g.rule + '): ' + pc + '% · belanja ' + rupiah(g.spend);
+        return '<button type="button" class="st-bub is-' + g.cls + '" data-seg="' + info + '"><i>' + ic(g.icon) + '</i><b>' + g.c + '</b><span>' + g.name + '</span></button>';
+      }).join('') + '</div><div class="st-mix" aria-hidden="true">' + seg.map(function (g) {
+        return '<span class="is-' + g.cls + '" style="width:' + (g.c / all * 100) + '%"></span>';
+      }).join('') + '</div><div class="st-note st-seginfo" aria-live="polite">' + all + ' pelanggan · ketuk gelembung untuk rincian</div>'
         : '<div class="st-note">Belum ada data pelanggan.</div>') + '</div>';
   }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-seg]');
+    if (b) b.closest('.st-seg').querySelector('.st-seginfo').textContent = b.getAttribute('data-seg');
+  });
 
   function draw() {
     var top = byId('stTop'), ch = byId('stCharts'); if (!top || !ch) return;

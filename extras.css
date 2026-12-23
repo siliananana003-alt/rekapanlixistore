@@ -1338,3 +1338,32 @@
   .st-sum .st-sumrow { flex: 1; align-items: center; }
   .st-side { align-content: start; }
 }
+
+/* ===== Hiasan menu LiXi ===== */
+.nav button { position: relative; }
+.nav button .ic { box-sizing: border-box; border-radius: 50%; background: var(--panel); box-shadow: 0 0 0 2px var(--p3); }
+.nav button.active .ic { box-shadow: 0 0 0 2px var(--p); }
+.nav button.active::after { content: "♡"; position: absolute; color: var(--p); font-weight: 800; line-height: 1; pointer-events: none; }
+
+/* Laptop: menu samping */
+@media (min-width: 900px) {
+  .side .logo { position: relative; border: 2px dashed var(--panel); outline: 3px solid var(--p3); }
+  .side .nav-label { display: flex; align-items: center; gap: 8px; color: var(--p); }
+  .side .nav-label::before { content: "♡"; }
+  .side .nav-label::after { content: ""; flex: 1; border-top: 2px dashed var(--p3); }
+  .side .nav button .ic { width: 36px; height: 36px; padding: 5px; flex: none; }
+  .side .nav button.active { outline: 2px dashed var(--p); outline-offset: -6px; }
+  .side .nav button.active::after { right: 18px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+}
+
+/* HP dan tablet: bilah bawah berenda */
+@media (max-width: 899px) {
+  :root .side.side {
+    padding-top: 15px; border-top: 0;
+    background:
+      radial-gradient(circle at 9px 0, var(--p3) 8px, transparent 8.5px) left top/18px 9px repeat-x,
+      linear-gradient(var(--panel), var(--p2)); }
+  .nav button .ic { width: 30px; height: 30px; padding: 4px; }
+  .nav button.active { outline: 2px dashed var(--p); outline-offset: -4px; }
+  .nav button.active::after { right: 3px; top: 2px; font-size: 11px; }
+}

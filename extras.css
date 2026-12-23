@@ -1370,21 +1370,15 @@
   .nav button.active::before { width: 30px; height: 9px; margin-left: -15px; }
 }
 
-/* Latar menu: langit awan dan bintang */
-:root .side.side { background:
-  radial-gradient(circle at 20% 30%, #fff 2px, transparent 2.5px) 0 0/74px 92px,
-  radial-gradient(circle at 70% 65%, #f6cf62 2px, transparent 2.5px) 0 0/96px 118px,
-  linear-gradient(180deg, #d9e8ff, #eee0ff 50%, #ffe1ee); }
-@media (min-width: 900px) {
-  :root .side.side { padding-left: 12px; background:
-    radial-gradient(ellipse 46px 22px at 20% 100%, #fff 98%, transparent) no-repeat,
-    radial-gradient(ellipse 40px 34px at 48% 100%, #fff 98%, transparent) no-repeat,
-    radial-gradient(ellipse 52px 24px at 82% 100%, #fff 98%, transparent) no-repeat,
-    radial-gradient(circle at 20% 30%, #fff 2px, transparent 2.5px) 0 0/74px 92px,
-    radial-gradient(circle at 70% 65%, #f6cf62 2.5px, transparent 3px) 0 0/96px 118px,
-    linear-gradient(180deg, #d9e8ff, #eee0ff 50%, #ffe1ee); }
-}
-:root[data-theme=dark] .side.side { background:
-  radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px) 0 0/74px 92px,
-  radial-gradient(circle at 70% 65%, #f6cf62 1.5px, transparent 2px) 0 0/96px 118px,
-  linear-gradient(180deg, #1f2140, #2c2142 55%, #3a2436); }
+/* Latar halaman: langit berawan dan berbintang, warnanya ikut tema */
+:root body {
+  background-color: var(--p2);
+  background-image:
+    radial-gradient(ellipse 110px 38px at 12% 18%, var(--panel) 60%, transparent),
+    radial-gradient(ellipse 140px 46px at 85% 42%, var(--panel) 60%, transparent),
+    radial-gradient(ellipse 120px 40px at 45% 82%, var(--panel) 60%, transparent),
+    radial-gradient(circle at 24px 30px, var(--p) 2px, transparent 3px),
+    radial-gradient(circle at 70px 80px, var(--panel) 2.5px, transparent 3.5px),
+    linear-gradient(180deg, var(--p3), var(--p2) 50%, var(--p3));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 90px 110px, 130px 150px, 100% 100%;
+  background-attachment: fixed; }

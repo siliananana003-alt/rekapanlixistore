@@ -197,13 +197,11 @@
       g.c++; g.spend += o.spend; all++;
     });
     return '<div class="panel st-card st-seg"><h2 class="st-title">' + ic('i-heart') + ' Segmentasi pelanggan</h2>' +
-      (all ? '<div class="st-bubs">' + seg.map(function (g) {
+      (all ? '<div class="st-donutrow"><div class="st-donut" role="img" aria-label="Total ' + all + ' pelanggan" style="background:conic-gradient(#f1c94d 0 ' + (seg[0].c / all * 100) + '%,var(--p) 0 ' + ((seg[0].c + seg[1].c) / all * 100) + '%,#9aa0d4 0)"><div><b>' + all + '</b><span>pelanggan</span></div></div><div class="st-bubs">' + seg.map(function (g) {
         var pc = Math.round(g.c / all * 100);
         var info = g.name + ' (' + g.rule + '): ' + pc + '% · belanja ' + rupiah(g.spend);
-        return '<button type="button" class="st-bub is-' + g.cls + '" data-seg="' + info + '"><i>' + ic(g.icon) + '</i><b>' + g.c + '</b><span>' + g.name + '</span></button>';
-      }).join('') + '</div><div class="st-mix" aria-hidden="true">' + seg.map(function (g) {
-        return '<span class="is-' + g.cls + '" style="width:' + (g.c / all * 100) + '%"></span>';
-      }).join('') + '</div><div class="st-note st-seginfo" aria-live="polite">' + all + ' pelanggan · ketuk gelembung untuk rincian</div>'
+        return '<button type="button" class="st-bub is-' + g.cls + '" data-seg="' + info + '"><i>' + ic(g.icon) + '</i><span>' + g.name + '</span><b>' + g.c + '</b></button>';
+      }).join('') + '</div></div><div class="st-note st-seginfo" aria-live="polite">Ketuk segmen untuk rincian ♡</div>'
         : '<div class="st-note">Belum ada data pelanggan.</div>') + '</div>';
   }
 

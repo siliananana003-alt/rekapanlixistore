@@ -1315,16 +1315,6 @@
 
 /* Statistik: segmentasi pelanggan di bawah "Order berjalan" */
 .st-side { display: grid; gap: 16px; min-width: 0; }
-.st-segrow { --seg: var(--p); display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 10px 12px; border: 2px dashed var(--p3); border-radius: 20px; }
-.st-segrow.is-vip { --seg: #f1c94d; }
-.st-segrow.is-new { --seg: #9aa0d4; }
-.st-segrow > i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--p2); box-shadow: 0 0 0 3px var(--seg); }
-.st-segrow > i .ic { width: 26px; height: 26px; }
-.st-segrow > div { flex: 1; min-width: 0; }
-.st-segrow p { display: flex; justify-content: space-between; margin: 0 0 5px; font-family: var(--fh); }
-.st-segbar { display: block; height: 9px; border-radius: 9px; background: var(--p2); overflow: hidden; }
-.st-segbar > span { display: block; height: 100%; border-radius: 9px; background: var(--seg); }
-.st-segrow small { display: block; margin-top: 4px; color: var(--muted); font-weight: 700; }
 
 /* Pita LiXi (bukan emoji) di label bulan */
 .global-bar .month-control::before { content: none; }
@@ -1338,3 +1328,5 @@
     linear-gradient(var(--p3), var(--p3)) left top/100% 16px no-repeat,
     radial-gradient(circle at 10px 0, var(--p3) 10px, transparent 10.5px) left 16px/20px 11px repeat-x,
     linear-gradient(180deg, var(--panel), var(--p2)); }
+
+.st-seg .st-seginfo { margin-top: 8px; text-align: center; }

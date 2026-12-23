@@ -196,13 +196,13 @@
       var o = map[k], g = seg[o.n >= 5 ? 0 : o.n >= 2 ? 1 : 2];
       g.c++; g.spend += o.spend; all++;
     });
-    return '<div class="panel st-card st-seg"><h2 class="st-title">' + ic('i-heart') + ' Segmentasi pelanggan</h2>' +
-      (all ? '<div class="st-donutrow"><div class="st-donut" role="img" aria-label="Total ' + all + ' pelanggan" style="background:conic-gradient(#f1c94d 0 ' + (seg[0].c / all * 100) + '%,var(--p) 0 ' + ((seg[0].c + seg[1].c) / all * 100) + '%,#9aa0d4 0)"><div><b>' + all + '</b><span>pelanggan</span></div></div><div class="st-bubs">' + seg.map(function (g) {
-        var pc = Math.round(g.c / all * 100);
-        var info = g.name + ' (' + g.rule + '): ' + pc + '% · belanja ' + rupiah(g.spend);
-        return '<button type="button" class="st-bub is-' + g.cls + '" data-seg="' + info + '"><i>' + ic(g.icon) + '</i><span>' + g.name + '</span><b>' + g.c + '</b></button>';
-      }).join('') + '</div></div><div class="st-note st-seginfo" aria-live="polite">Ketuk segmen untuk rincian ♡</div>'
-        : '<div class="st-note">Belum ada data pelanggan.</div>') + '</div>';
+    var cols = ['#f1d24d', 'var(--p)', '#9aa0d4'];
+    var parts = seg.map(function (g, i) { return { n: g.name, v: g.c, col: cols[i] }; });
+    return panel('Segmentasi pelanggan', 'Semua pelanggan, sepanjang waktu', all ?
+      '<div class="st-donutrow">' + donut(parts, all, 'Segmentasi pelanggan') + '<ul class="st-dlist">' + seg.map(function (g, i) {
+        var info = g.name + ' (' + g.rule + '): ' + Math.round(g.c / all * 100) + '% · belanja ' + rupiah(g.spend);
+        return '<li data-seg="' + info + '" tabindex="0" style="cursor:pointer"><i style="background:' + cols[i] + '"></i>' + g.name + '<b>' + g.c + '</b></li>';
+      }).join('') + '</ul></div><div class="st-note st-seginfo" aria-live="polite">Ketuk segmen untuk rincian ♡</div>' : empty(), 'st-seg');
   }
 
   document.addEventListener('click', function (e) {

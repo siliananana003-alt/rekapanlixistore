@@ -1369,3 +1369,22 @@
   .nav button.active[data-page] { border: 2px solid var(--p); background: var(--p2); }
   .nav button.active::before { width: 30px; height: 9px; margin-left: -15px; }
 }
+
+/* Latar menu: langit awan dan bintang */
+:root .side.side { background:
+  radial-gradient(circle at 20% 30%, #fff 2px, transparent 2.5px) 0 0/74px 92px,
+  radial-gradient(circle at 70% 65%, #f6cf62 2px, transparent 2.5px) 0 0/96px 118px,
+  linear-gradient(180deg, #d9e8ff, #eee0ff 50%, #ffe1ee); }
+@media (min-width: 900px) {
+  :root .side.side { padding-left: 12px; background:
+    radial-gradient(ellipse 46px 22px at 20% 100%, #fff 98%, transparent) no-repeat,
+    radial-gradient(ellipse 40px 34px at 48% 100%, #fff 98%, transparent) no-repeat,
+    radial-gradient(ellipse 52px 24px at 82% 100%, #fff 98%, transparent) no-repeat,
+    radial-gradient(circle at 20% 30%, #fff 2px, transparent 2.5px) 0 0/74px 92px,
+    radial-gradient(circle at 70% 65%, #f6cf62 2.5px, transparent 3px) 0 0/96px 118px,
+    linear-gradient(180deg, #d9e8ff, #eee0ff 50%, #ffe1ee); }
+}
+:root[data-theme=dark] .side.side { background:
+  radial-gradient(circle at 20% 30%, #fff 1px, transparent 1.5px) 0 0/74px 92px,
+  radial-gradient(circle at 70% 65%, #f6cf62 1.5px, transparent 2px) 0 0/96px 118px,
+  linear-gradient(180deg, #1f2140, #2c2142 55%, #3a2436); }

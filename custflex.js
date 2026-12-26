@@ -19,9 +19,13 @@
   function daysFromToday(n) { var d = new Date(); d.setDate(d.getDate() + n); return localDateString(d); }
 
   var css = document.createElement('style');
-  css.textContent = '.flx-groups{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.flx-cact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}' +
-    '.flx-groups button,.flx-cact>*{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--p3);border-radius:99px;background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer}' +
-    '.flx-groups button.on{background:var(--p);border-color:var(--p);color:#fff}';
+  css.textContent = '.flx-groups{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}' +
+    '.flx-groups button{min-height:44px;padding:6px 14px;border:2px solid var(--p3);border-radius:99px;background:var(--panel);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}' +
+    '.flx-groups button.on{background:var(--p);border-color:var(--p);color:#fff}' +
+    '.flx-cact{display:contents}#customerTable a.lx-ibtn{text-decoration:none}' +
+    // HP & tablet: ikon di atas, nama kecil di bawah, semua tombol muat dalam satu baris
+    '@media(max-width:899px){#customerTable td:nth-child(6){gap:5px!important}' +
+    '#customerTable td:nth-child(6) .btn.lx-ibtn{flex:1 1 0!important;min-width:0;max-width:64px;min-height:52px!important;flex-direction:column;gap:2px;padding:5px 2px!important;font-size:10px!important;border-radius:18px}}';
   document.head.appendChild(css);
   var bar = document.createElement('div'); bar.className = 'flx-groups';
   body.closest('.tablewrap').insertAdjacentElement('beforebegin', bar);
@@ -41,6 +45,12 @@
     });
   }
 
+  function iconButton(el, icon, text, label) {
+    el.className = 'btn light lx-ibtn';
+    el.title = label; el.setAttribute('aria-label', label);
+    el.innerHTML = '<span class="lx-ico"><svg class="ic" aria-hidden="true" focusable="false"><use href="#' + icon + '"/></svg></span><span class="lx-ilabel">' + text + '</span>';
+  }
+
   function addActions() {
     [].forEach.call(body.rows, function (tr) {
       var td = tr.cells;
@@ -49,13 +59,14 @@
       if (!/^\d+$/.test(wa)) return;
       var box = document.createElement('div'); box.className = 'flx-cact';
       var b = document.createElement('button');
-      b.type = 'button'; b.textContent = '+ Order lagi'; b.dataset.again = wa;
+      b.type = 'button'; b.dataset.again = wa;
+      iconButton(b, 'i-boba', 'Order', 'Order lagi');
       box.appendChild(b);
       var t = due[wa];
       if (t) {
         var a = document.createElement('a'), end = String(t.expire_date).slice(0, 10);
         var when = new Date(end + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
-        a.textContent = '🔔 Ingatkan'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        iconButton(a, 'i-bell', 'Ingatkan', 'Ingatkan lewat WhatsApp'); a.target = '_blank'; a.rel = 'noopener noreferrer';
         a.href = 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Halo Kak ' + (t.customer_name || '') + ', langganan ' + t.product_name +
           (end < daysFromToday(0) ? ' sudah berakhir pada ' : ' akan berakhir pada ') + when + '. Mau diperpanjang? 😊');
         box.appendChild(a);

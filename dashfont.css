@@ -1,7 +1,7 @@
 /* LiXi dashfont: font imut khusus Dashboard. Dimuat SETELAH extras.css.
- * Judul = Cherry Bomb One, teks = Mali, angka uang tetap Fredoka agar mudah dibaca.
+ * Judul = Cherry Bomb One, teks dan angka = Fredoka.
  * Hapus baris <link> file ini di index.html untuk kembali ke tampilan lama. */
-#dashboard { --cute: 'Cherry Bomb One', 'Fredoka', cursive; --soft: 'Mali', 'Nunito', system-ui, sans-serif; font-family: var(--soft); }
+#dashboard { --cute: 'Cherry Bomb One', 'Fredoka', cursive; --soft: 'Fredoka', 'Nunito', system-ui, sans-serif; font-family: var(--soft); }
 #dashboard .btn, #dashboard button, #dashboard .goal-title, #dashboard .dx-datehead { font-family: var(--soft); font-weight: 700; }
 
 /* Judul gembul. Font ini hanya punya satu ketebalan */

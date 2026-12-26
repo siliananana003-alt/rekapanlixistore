@@ -688,14 +688,13 @@
       w.btn.setAttribute('aria-label', 'Buka daftar durasi');
       input.removeAttribute('list');
       input.setAttribute('aria-haspopup', 'listbox'); input.setAttribute('aria-expanded', 'false');
-      input.setAttribute('inputmode', coarse ? 'none' : 'numeric');   // HP: ketuk = daftar, bukan keyboard
+      input.setAttribute('inputmode', 'numeric');   // HP: ketuk kolom = keyboard angka, ketuk ikon = daftar
       function open(focusItem) {
-        if (coarse) input.setAttribute('inputmode', 'none');
         show('dur', input, w.wrap, dl);
         renderDl(); place(dl, w.wrap);
         if (focusItem) { var on = dl.querySelector('.lx-dl-item.on') || dl.querySelector('.lx-dl-item'); if (on) on.focus({ preventScroll: true }); }
       }
-      input.addEventListener('click', function () { if (!(current && current.input === input)) open(false); });
+      input.addEventListener('click', function () { if (!coarse && !(current && current.input === input)) open(false); });
       input.addEventListener('input', function () { if (current && current.input === input) closeAll(); });   // mulai mengetik -> daftar menutup
       w.btn.addEventListener('click', function () { if (current && current.input === input) closeAll(); else open(!coarse); });
     });

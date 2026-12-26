@@ -1,5 +1,5 @@
 /* LiXi formcute: hiasan form Catat Transaksi (hati penanda, stempel struk, font). Hanya membaca isi form.
- * Pasang paling akhir:  <script defer src="formcute.js?v=1"></script>   Hapus baris itu untuk mematikan hiasan. */
+ * Pasang paling akhir:  <script defer src="formcute.js?v=3"></script>   Hapus baris itu untuk mematikan hiasan. */
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
@@ -9,7 +9,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    "#txForm,#txForm input,#txForm select,#txForm button,#txForm .btn{font-family:'Mali','Nunito',system-ui,sans-serif}" +
+    "#txForm,#txForm input,#txForm select,#txForm button,#txForm .btn{font-family:'Fredoka','Nunito',system-ui,sans-serif}" +
     "#modalTitle,#txForm .tx-sec-h,#txForm .tx-rc-h{font-family:'Cherry Bomb One','Fredoka',cursive;font-weight:400;letter-spacing:.4px}" +
     "#txForm input[type=number],#txForm .tx-rc-price{font-family:'Fredoka','Nunito',sans-serif}" +
     '.fc-heart{margin-left:auto;font:400 22px/1 system-ui,sans-serif;color:var(--muted);opacity:.6}' +
